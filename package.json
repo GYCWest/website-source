@@ -23,7 +23,7 @@
 		"start": "hugo server --baseURL 0.0.0.0 --bind 0.0.0.0 --port 5341 --watch --cleanDestinationDir"
 	},
 	"engines": {
-		"node": "18"
+		"node": "26"
 	},
 	"devDependencies": {
 		"hugo-bin": "^0.71.1"

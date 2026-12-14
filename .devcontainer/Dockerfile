@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/devcontainers/javascript-node:18-bullseye
+FROM mcr.microsoft.com/devcontainers/javascript-node:26-trixie
 
 # System tools
 RUN true \
