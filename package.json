@@ -15,11 +15,10 @@
 	"private": true,
 	"scripts": {
 		"build": "npm run build:hugo",
-		"build:favicon": "npx -p cli-real-favicon real-favicon generate faviconDescription.json faviconData.json static",
+		"build:favicon": "npm run build:icon && npx -y realfavicon@0.9.3 generate static/img/logo_2021-01.svg faviconSettings.json faviconData.json static && node -p \"require('./faviconData.json').markups.join('\\\\n')\" > themes/simple1-theme/layouts/partials/favicon.html",
 		"build:hugo": "build_hugo() { hugo --destination \"$@\" || echo \"Please specify destination folder.\"; }; build_hugo",
 		"build:icon": "npx svgo --multipass -i master_images/logo_2021-01.svg -o static/img/logo_2021-01.svg",
-		"prepare": "npm run build:icon && npm run build:favicon",
-		"update:favicon": "npx -p cli-real-favicon real-favicon check-for-update --fail-on-update faviconData.json",
+		"prepare": "npm run build:icon",
 		"start": "hugo server --baseURL 0.0.0.0 --bind 0.0.0.0 --port 5341 --watch --cleanDestinationDir"
 	},
 	"engines": {
