@@ -26,6 +26,6 @@
 		"node": "26"
 	},
 	"devDependencies": {
-		"hugo-bin": "^0.71.1"
+		"hugo-bin": "^0.170.3"
 	}
 }
