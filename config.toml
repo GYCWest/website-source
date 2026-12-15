@@ -1,5 +1,5 @@
 baseurl = "https://gycwest.com/"
-languageCode = "en-us"
+locale = "en-us"
 title = "GYC West"
 theme = "simple1-theme"
 publishdir = ".live-dev"
@@ -28,3 +28,7 @@ IgnoreFiles = [
 		copyrights = [
 			"Copyright 2026, Richard Curtice",
 		]
+
+[security]
+	# All site content is HTML written by trusted maintainers; newer Hugo blocks .html content files by default.
+	allowContent = [".*"]
