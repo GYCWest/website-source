@@ -14,6 +14,7 @@
 	"homepage": "https://github.com/GYCWest/website-source#readme",
 	"private": true,
 	"scripts": {
+		"audit": "npx --yes audit-ci@^8 --config ./audit-ci.json",
 		"build": "npm run build:hugo",
 		"build:favicon": "npm run build:icon && npx -y realfavicon@0.9.3 generate static/img/logo_2021-01.svg faviconSettings.json faviconData.json static && node -p \"require('./faviconData.json').markups.join('\\\\n')\" > themes/simple1-theme/layouts/partials/favicon.html",
 		"build:hugo": "build_hugo() { hugo --destination \"$@\" || echo \"Please specify destination folder.\"; }; build_hugo",

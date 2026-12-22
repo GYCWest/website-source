@@ -93,9 +93,7 @@ jobs:
           (
             cd source
 
-            npx --yes audit-ci@^8 \
-              --config ./audit-ci.json \
-            ;
+            npm run audit
           ) \
             2>&1 \
           | tee "$outputDir/root.log" \
