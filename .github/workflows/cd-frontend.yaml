@@ -92,7 +92,7 @@ jobs:
             cd source
 
             npx audit-ci \
-              --moderate \
+              "moderate" : true \
               --report-type summary \
             ;
           ) \
