@@ -32,3 +32,12 @@ jobs:
         uses: actions/checkout@v3
         with:
           lfs: true
+
+      - uses: actions/setup-node@v3
+        with:
+          node-version-file: package.json
+
+      - name: Check for vulnerabilities in dependencies
+        env:
+          NODE_ENV: ci # Include the development dependencies used during the build.
+        run: npm run audit
