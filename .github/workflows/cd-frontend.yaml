@@ -84,6 +84,8 @@ jobs:
 
       - name: Check for vulnerabilities in dependencies
         # Do this early to cause failure before allowing risky operations.
+        env:
+          NODE_ENV: ci # Include the development dependencies used during the build.
         run: |
           export outputDir="$(pwd)/.ciout/NPM audit"
           mkdir -p "$outputDir"
@@ -91,9 +93,8 @@ jobs:
           (
             cd source
 
-            npx audit-ci \
-              "moderate" : true \
-              --report-type summary \
+            npx --yes audit-ci@^8 \
+              --config ./audit-ci.json \
             ;
           ) \
             2>&1 \
